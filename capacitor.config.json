@@ -1,0 +1,7 @@
+{
+  "appId": "com.savingchallenge.app",
+  "appName": "تحدي التوفير",
+  "webDir": "www",
+  "backgroundColor": "#0B1120",
+  "android": { "allowMixedContent": false }
+}

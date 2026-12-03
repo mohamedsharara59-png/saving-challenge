@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0B1120">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>تحدي التوفير | الحصالة الذكية</title>
+    <link rel="stylesheet" href="tw.css">
+
+    <style>
+        :root, [data-theme="midnight"] {
+            --bg-outer: #050811;
+            --bg-app: #0B1120;
+            --bg-card: rgba(30, 41, 59, 0.78);
+            --bg-card-solid: #1E293B;
+            --bg-cell: rgba(30, 41, 59, 0.96);
+            --bg-cell-hover: rgba(51, 65, 85, 0.96);
+            --border-subtle: rgba(245, 158, 11, 0.22);
+            --border-card: rgba(255, 255, 255, 0.1);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent-primary: #F59E0B;
+            --accent-secondary: #10B981;
+            --accent-glow: rgba(245, 158, 11, 0.25);
+            --nav-bg: rgba(15, 23, 42, 0.95);
+            --cell-text: #F1F5F9;
+            --wood-texture: none;
+        }
+
+        [data-theme="light"] {
+            --bg-outer: #E2E8F0;
+            --bg-app: #F8FAFC;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-card-solid: #FFFFFF;
+            --bg-cell: #FFFFFF;
+            --bg-cell-hover: #F1F5F9;
+            --border-subtle: #CBD5E1;
+            --border-card: rgba(15, 23, 42, 0.08);
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --accent-primary: #2563EB;
+            --accent-secondary: #10B981;
+            --accent-glow: rgba(37, 99, 235, 0.15);
+            --nav-bg: rgba(255, 255, 255, 0.96);
+            --cell-text: #1E293B;
+            --wood-texture: none;
+        }
+
+        [data-theme="wood"] {
+            --bg-outer: #2A1608;
+            --bg-app: #E8C794;
+            --bg-card: rgba(214, 155, 76, 0.94);
+            --bg-card-solid: #D69B4C;
+            --bg-cell: rgba(255, 243, 220, 0.42);
+            --bg-cell-hover: rgba(255, 243, 220, 0.7);
+            --border-subtle: rgba(78, 42, 16, 0.38);
+            --border-card: rgba(78, 42, 16, 0.45);
+            --text-primary: #3A1C07;
+            --text-secondary: #5C3112;
+            --accent-primary: #7C2D12;
+            --accent-secondary: #15803D;
+            --accent-glow: rgba(124, 45, 18, 0.25);
+            --nav-bg: rgba(62, 33, 13, 0.96);
+            --cell-text: #3A1C07;
+            --wood-texture: repeating-linear-gradient(90deg, rgba(92, 51, 18, 0.04) 0px, rgba(92, 51, 18, 0.04) 2px, transparent 2px, transparent 9px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            direction: rtl;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--bg-outer);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .app-shell {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: var(--bg-app);
+            background-image: var(--wood-texture);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        @media (min-width: 500px) {
+            body {
+                padding: 16px 0;
+            }
+            .app-shell {
+                min-height: calc(100vh - 32px);
+                border-radius: 36px;
+                border: 4px solid rgba(255, 255, 255, 0.12);
+                overflow: hidden;
+            }
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-card);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="wood"] .wood-engraved-box {
+            background: linear-gradient(145deg, #d89b48 0%, #c4802f 50%, #d3923e 100%);
+            border: 2.5px solid #6b3b14;
+            box-shadow: inset 0 2px 5px rgba(255, 236, 196, 0.55), inset 0 -4px 10px rgba(68, 34, 10, 0.45), 0 12px 24px rgba(58, 28, 7, 0.25);
+        }
+
+        [data-theme="wood"] .laser-text {
+            color: #3e1d06;
+            text-shadow: 0 1px 0 rgba(255, 228, 181, 0.5);
+        }
+
+        #savingsGrid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .saving-cell {
+            background: var(--bg-cell);
+            border: 1.5px solid var(--border-subtle);
+            color: var(--cell-text);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 62px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .saving-cell:active {
+            transform: scale(0.91);
+        }
+
+        .saving-cell.completed {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(5, 150, 105, 0.34)) !important;
+            border-color: #10B981 !important;
+            color: #34D399 !important;
+        }
+
+        [data-theme="light"] .saving-cell.completed {
+            background: linear-gradient(135deg, #DCFCE7, #BBF7D0) !important;
+            color: #047857 !important;
+            border-color: #10B981 !important;
+        }
+
+        [data-theme="wood"] .saving-cell.completed {
+            background: rgba(62, 33, 13, 0.22) !important;
+            border-color: #3e1d06 !important;
+            color: rgba(58, 28, 7, 0.65) !important;
+        }
+
+        [data-theme="wood"] .saving-cell.completed::before,
+        [data-theme="wood"] .saving-cell.completed::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 12%;
+            width: 76%;
+            height: 3.5px;
+            background: #1c1917;
+            border-radius: 99px;
+            pointer-events: none;
+        }
+        [data-theme="wood"] .saving-cell.completed::before {
+            transform: translateY(-50%) rotate(-18deg);
+        }
+        [data-theme="wood"] .saving-cell.completed::after {
+            transform: translateY(-50%) rotate(18deg);
+        }
+
+        .filter-pill.active-filter-pill {
+            background-color: #F59E0B !important;
+            color: #090D16 !important;
+            border-color: #F59E0B !important;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); }
+            50% { transform: scale(1.09); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .cell-highlighted {
+            animation: pulseRing 1.15s infinite;
+            border: 2.5px solid #F59E0B !important;
+            background: rgba(245, 158, 11, 0.25) !important;
+            z-index: 10;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .bottom-nav {
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-card);
+            color: var(--text-primary);
+        }
+
+        [data-theme="wood"] .bottom-nav {
+            color: #FDE68A;
+        }
+
+        .tab-view {
+            display: none;
+            animation: fadeSlideUp 0.28s ease-out forwards;
+        }
+        .tab-view.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body data-theme="midnight">
+
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <div class="app-shell">
+
+        <header class="px-4 pt-4 pb-3 flex items-center justify-between sticky top-0 z-30 backdrop-blur-md border-b border-white/5">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black text-xl">
+                    🪙
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 id="headerOwnerName" onclick="openQuickEditName()" class="font-extrabold text-base sm:text-lg leading-tight cursor-pointer hover:opacity-80 flex items-center gap-1">
+                            حصالة لارين
+                        </h1>
+                        <span onclick="openQuickEditName()" class="text-[11px] opacity-60 cursor-pointer">✏️</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span id="userRankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            🌱 مدخر مبتدئ
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleSound()" id="soundToggleBtn" title="الصوت" class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-sm active:scale-90 transition">
+                    🔊
+                </button>
+                <button type="button" onclick="cycleTheme()" id="themeCycleBtn" title="تغيير المظهر" class="px-2.5 h-9 rounded-xl glass-card flex items-center gap-1 text-xs font-bold active:scale-90 transition">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeNameShort" class="hidden sm:inline">ليلي</span>
+                </button>
+                <button type="button" onclick="switchTab('challenges')" title="إدارة التحديات" class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-sm active:scale-90 transition">
+                    🎯
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto px-4 pt-3 pb-24 space-y-4">
+
+            <section id="tab-home" class="tab-view active space-y-4">
+                <div class="glass-card wood-engraved-box rounded-3xl p-4 relative overflow-hidden">
+                    <div id="woodCoinSlot" class="hidden w-28 h-2.5 bg-stone-950 rounded-full mx-auto mb-3 shadow-inner border-b border-amber-200/30"></div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+                            <svg class="w-28 h-28" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="10" />
+                                <circle id="progressRingCircle" class="progress-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.159" stroke-dashoffset="314.159" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span id="heroPercentText" class="text-xl font-black tabular-nums leading-none">0%</span>
+                                <span class="text-[10px] opacity-70 font-semibold mt-1">مكتمل</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 space-y-2">
+                            <div>
+                                <span class="text-[11px] opacity-75 font-semibold block">تم توفيره فعلياً</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span id="heroSavedAmount" class="text-2xl font-black text-emerald-400 tabular-nums">0</span>
+                                    <span class="currency-txt text-xs font-bold opacity-80">ج.م</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-current/10">
+                                <div>
+                                    <span class="text-[10px] opacity-70 block">المتبقي</span>
+                                    <span id="heroRemainingAmount" class="text-xs font-extrabold tabular-nums">10,000</span>
+                                    <span class="currency-txt text-[10px] opacity-75">ج.م</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] opacity-70 block">الهدف الكلي</span>
+                                    <span id="heroTargetAmount" class="text-xs font-extrabold tabular-nums">10,000</span>
+                                    <span class="currency-txt text-[10px] opacity-75">ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2.5 border-t border-current/10 flex items-center justify-between text-xs font-bold">
+                        <div class="flex items-center gap-1.5">
+                            <span>🔥</span>
+                            <span>الالتزام: <strong id="streakDaysText" class="tabular-nums">0</strong> يوم</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span>📦</span>
+                            <span>الخانات: <strong id="cellsProgressText" class="tabular-nums">0 / 85</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="suggestSmartCell()" class="flex-1 py-2.5 px-3 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-1.5 active:scale-95 transition">
+                        <span>🎲</span>
+                        <span>اقتراح ذكي لليوم</span>
+                    </button>
+
+                    <button type="button" onclick="toggleInstantMode()" id="instantModeBtn" title="تبديل الإيداع بضغطة واحدة أو بنافذة تأكيد" class="py-2.5 px-3 rounded-2xl glass-card text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                        <span id="instantModeIcon">📝</span>
+                        <span id="instantModeLabel">تأكيد ذكي</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="filterPillsContainer">
+                    <button type="button" onclick="setFilter('all')" data-filter="all" class="filter-pill active-filter-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">
+                        الكل
+                    </button>
+                    <button type="button" onclick="setFilter('remaining')" data-filter="remaining" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap glass-card opacity-80 transition">
+                        المتبقي
+                    </button>
+                    <button type="button" onclick="setFilter('completed')" data-filter="completed" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap glass-card opacity-80 transition">
+                        المكتمل ✓
+                    </button>
+                    <button type="button" onclick="setFilter('50')" data-filter="50" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap glass-card opacity-80 transition">
+                        فئة 50 ج.م
+                    </button>
+                    <button type="button" onclick="setFilter('100')" data-filter="100" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap glass-card opacity-80 transition">
+                        فئة 100 ج.م
+                    </button>
+                    <button type="button" onclick="setFilter('200')" data-filter="200" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap glass-card opacity-80 transition">
+                        فئة 200 ج.م
+                    </button>
+                </div>
+
+                <div id="woodHeaderTitle" class="hidden text-center py-1">
+                    <span class="font-amiri text-2xl font-bold laser-text">تحدي التوفير • <span id="woodOwnerBanner">لارين</span></span>
+                </div>
+
+                <div id="savingsGrid" class="grid grid-cols-5 gap-2"></div>
+
+                <div id="emptyFilterState" class="hidden text-center py-10 glass-card rounded-3xl">
+                    <span class="text-3xl block mb-2">🔍</span>
+                    <p class="text-sm font-bold opacity-80">لا توجد خانات تطابق هذا التصنيف حالياً</p>
+                </div>
+            </section>
+
+            <section id="tab-analytics" class="tab-view space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-black">تحليل الأداء والسجل</h2>
+                    <span class="text-xs opacity-70 font-semibold">إحصائيات ذكية</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="glass-card rounded-2xl p-3.5">
+                        <span class="text-[11px] opacity-70 block mb-1">متوسط الإيداع</span>
+                        <div class="text-lg font-black text-amber-400 tabular-nums">
+                            <span id="statAvgDeposit">0</span> <span class="currency-txt text-xs">ج.م</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5">
+                        <span class="text-[11px] opacity-70 block mb-1">أكبر مبلغ مدخر</span>
+                        <div class="text-lg font-black text-emerald-400 tabular-nums">
+                            <span id="statMaxDeposit">0</span> <span class="currency-txt text-xs">ج.م</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 col-span-2 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] opacity-70 block">التاريخ المتوقع لإتمام التحدي</span>
+                            <strong id="statEstimatedDate" class="text-sm font-extrabold text-sky-400">ابدأ أول إيداع لحساب التوقع</strong>
+                        </div>
+                        <span class="text-2xl">📅</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-4">
+                    <h3 class="text-sm font-extrabold mb-3 flex items-center gap-1.5">
+                        <span>📊</span> تقدم الادخار حسب الفئات المالية
+                    </h3>
+                    <div id="categoryChartContainer" class="space-y-3"></div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+                            <span>🧾</span> سجل الإيداعات بالتاريخ
+                        </h3>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="exportHistoryCSV()" title="تصدير السجل" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 hover:bg-amber-500/25 transition">
+                                📥 تصدير
+                            </button>
+                            <span id="txCountBadge" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-400">0 عملية</span>
+                        </div>
+                    </div>
+
+                    <div id="transactionsList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+                </div>
+            </section>
+
+            <section id="tab-challenges" class="tab-view space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-black">التحديات والحصالات</h2>
+                    <button type="button" onclick="openNewChallengeModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md transition">
+                        + تحدي جديد
+                    </button>
+                </div>
+
+                <div id="challengesListContainer" class="space-y-2.5"></div>
+
+                <div class="glass-card rounded-3xl p-4">
+                    <h3 class="text-sm font-extrabold mb-3 flex items-center gap-1.5">
+                        <span>🏆</span> أوسمة وشارات الإنجاز
+                    </h3>
+                    <div class="grid grid-cols-4 gap-2 text-center" id="badgesGrid"></div>
+                </div>
+            </section>
+
+            <section id="tab-export" class="tab-view space-y-4">
+                <h2 class="text-lg font-black">التطبيق والنسخ الاحتياطي</h2>
+
+                <div class="glass-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+                            <span>🖼️</span> بطاقة إنجازك للمشاركة
+                        </h3>
+                        <button type="button" onclick="generateAndDownloadShareCard()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+                            ⬇️ حفظ الصورة
+                        </button>
+                    </div>
+                    <p class="text-xs opacity-75">أنشئ صورة احترافية تلخص إنجازك في التحدي لمشاركتها عبر واتساب أو إنستغرام.</p>
+                    <canvas id="shareCardCanvas" width="600" height="340" class="w-full rounded-2xl border border-white/10 shadow-lg"></canvas>
+                </div>
+
+                <div class="glass-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">📱</span>
+                        <div>
+                            <h3 class="text-sm font-extrabold">تثبيت كتطبيق هاتف أو APK</h3>
+                            <p class="text-[11px] opacity-75">يعمل بدون إنترنت وبشاشة كاملة</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-1.5 leading-relaxed">
+                        <p class="font-extrabold text-emerald-400">1. التثبيت المباشر على الأندرويد والآيفون (PWA):</p>
+                        <p class="opacity-85">افتح التطبيق في متصفح Chrome أو Safari، اضغط على قائمة الخيارات <strong>(⋮)</strong> ثم اختر <strong>"الإضافة إلى الشاشة الرئيسية"</strong> أو <strong>"تثبيت التطبيق"</strong>.</p>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs space-y-1.5 leading-relaxed">
+                        <p class="font-extrabold text-amber-400">2. تحويل التطبيق إلى ملف .APK للأندرويد:</p>
+                        <p class="opacity-85">قم بتحميل ملف التطبيق بالزر أدناه، ثم استخدمه في <strong>Android Studio</strong> داخل مجلد <code>assets/index.html</code> لبناء ملف APK.</p>
+                    </div>
+
+                    <button type="button" onclick="downloadStandaloneHTML()" class="w-full py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg active:scale-95 transition">
+                        📦 تحميل حزمة التطبيق (index.html)
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-3xl p-4 space-y-2.5">
+                    <h3 class="text-sm font-extrabold mb-2">🛡️ إدارة البيانات والنسخ الاحتياطي</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="exportBackupJSON()" class="py-2.5 px-3 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 font-bold text-xs">
+                            ⬇️ تصدير نسخة JSON
+                        </button>
+                        <label class="py-2.5 px-3 rounded-xl bg-purple-500/15 text-purple-400 border border-purple-500/30 font-bold text-xs text-center cursor-pointer">
+                            ⬆️ استعادة نسخة
+                            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                    <button type="button" onclick="confirmResetActiveChallenge()" class="w-full py-2.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold text-xs mt-2">
+                        🔄 تصفير الحصالة الحالية
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto z-30 px-2 py-2 flex items-center justify-around">
+            <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn active-nav flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl text-amber-400 transition">
+                <span class="text-xl">🪙</span>
+                <span class="text-[10px] font-extrabold">الحصالة</span>
+            </button>
+            <button type="button" onclick="switchTab('analytics')" id="nav-analytics" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
+                <span class="text-xl">📊</span>
+                <span class="text-[10px] font-extrabold">السجل والإحصاء</span>
+            </button>
+            <button type="button" onclick="switchTab('challenges')" id="nav-challenges" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
+                <span class="text-xl">🎯</span>
+                <span class="text-[10px] font-extrabold">التحديات</span>
+            </button>
+            <button type="button" onclick="switchTab('export')" id="nav-export" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl opacity-60 hover:opacity-100 transition">
+                <span class="text-xl">📲</span>
+                <span class="text-[10px] font-extrabold">التطبيق و APK</span>
+            </button>
+        </nav>
+    </div>
+
+    <div id="depositModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-white/10" style="background: var(--bg-card-solid); color: var(--text-primary);">
+            <div class="w-12 h-1.5 bg-current/20 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <div class="text-center mb-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-extrabold mb-2">
+                    إيداع جديد • خانة #<span id="modalCellIndexDisplay">1</span>
+                </span>
+                <div class="text-4xl font-black text-emerald-400 tabular-nums">
+                    <span id="modalCellAmount">100</span> <span class="currency-txt text-base">ج.م</span>
+                </div>
+            </div>
+
+            <div class="space-y-3 mb-4">
+                <div>
+                    <label class="block text-xs font-bold opacity-75 mb-1">تاريخ ووقت الإدخار:</label>
+                    <input type="datetime-local" id="modalDepositDateTime" class="w-full px-4 py-2.5 rounded-2xl bg-black/15 border border-current/15 text-xs sm:text-sm font-bold focus:outline-none focus:border-emerald-500" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold opacity-75 mb-1">ملاحظة اختيارية (مصدر المبلغ أو ذكرى):</label>
+                    <input type="text" id="modalDepositNote" placeholder="مثال: توفير مصروف اليوم، مكافأة..." class="w-full px-4 py-2.5 rounded-2xl bg-black/15 border border-current/15 text-sm font-semibold focus:outline-none focus:border-emerald-500">
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button type="button" onclick="confirmCellDeposit()" class="flex-1 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition">
+                    ✓ تأكيد الإيداع وشطب الخانة
+                </button>
+                <button type="button" onclick="closeModal('depositModal')" class="px-5 py-3.5 rounded-2xl bg-current/10 font-bold text-sm">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cellDetailsModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-white/10" style="background: var(--bg-card-solid); color: var(--text-primary);">
+            <div class="w-12 h-1.5 bg-current/20 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-extrabold">
+                    ✓ خانة مدخرة #<span id="detailCellIndex">1</span>
+                </span>
+                <button type="button" onclick="closeModal('cellDetailsModal')" class="text-2xl opacity-60 hover:opacity-100 leading-none">&times;</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-black/15 border border-current/10 text-center mb-4">
+                <div class="text-3xl font-black text-emerald-400 tabular-nums mb-1">
+                    +<span id="detailCellAmount">150</span> <span class="currency-txt text-sm">ج.م</span>
+                </div>
+                <p id="detailFullArabicDate" class="text-xs font-bold opacity-85">الخميس، ٣ ديسمبر ٢٠٢٦</p>
+                <p id="detailCellNote" class="text-[11px] text-amber-400 font-semibold mt-1 hidden"></p>
+            </div>
+
+            <div class="space-y-3 mb-5">
+                <div>
+                    <label class="block text-xs font-bold opacity-75 mb-1">📅 تعديل تاريخ ووقت الإدخار:</label>
+                    <div class="flex gap-2">
+                        <input type="datetime-local" id="detailEditDateTime" class="flex-1 px-3 py-2.5 rounded-xl bg-black/15 border border-current/15 text-xs font-bold focus:outline-none focus:border-amber-500" dir="ltr">
+                        <button type="button" onclick="saveUpdatedCellDate()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+                            حفظ التاريخ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-2 border-t border-current/10">
+                <button type="button" onclick="uncheckActiveDetailCell()" class="flex-1 py-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 font-extrabold text-xs sm:text-sm transition">
+                    ↩️ إلغاء الشطب / استرجاع الخانة
+                </button>
+                <button type="button" onclick="closeModal('cellDetailsModal')" class="px-5 py-3 rounded-2xl bg-current/10 font-bold text-xs sm:text-sm">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="newChallengeModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[440px] rounded-3xl p-6 shadow-2xl border border-white/10 max-h-[90vh] overflow-y-auto" style="background: var(--bg-card-solid); color: var(--text-primary);">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-current/10">
+                <h3 class="text-base font-black">🎯 إنشاء تحدي توفير جديد</h3>
+                <button type="button" onclick="closeModal('newChallengeModal')" class="text-2xl opacity-60 hover:opacity-100 leading-none">&times;</button>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+                <div>
+                    <label class="block text-xs font-bold opacity-75 mb-1">اسم التحدي</label>
+                    <input type="text" id="newChTitle" placeholder="مثال: صندوق الطوارئ، رحلة الصيف..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border border-current/15 font-bold focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold opacity-75 mb-1">اسم صاحب الحصالة</label>
+                        <input type="text" id="newChOwner" value="لارين" class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border border-current/15 font-bold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold opacity-75 mb-1">العملة</label>
+                        <select id="newChCurrency" class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border border-current/15 font-bold focus:outline-none">
+                            <option value="ج.م" selected>ج.م (جنيه مصري)</option>
+                            <option value="ر.س">ر.س (ريال سعودي)</option>
+                            <option value="د.إ">د.إ (درهم إماراتي)</option>
+                            <option value="د.ك">د.ك (دينار كويتي)</option>
+                            <option value="$">$ (دولار أمريكي)</option>
+                            <option value="€">€ (يورو)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold opacity-75 mb-1">الهدف المالي الكلي</label>
+                    <div class="grid grid-cols-3 gap-1.5 mb-2">
+                        <button type="button" onclick="document.getElementById('newChTarget').value=5000" class="py-1.5 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-xs">5,000</button>
+                        <button type="button" onclick="document.getElementById('newChTarget').value=10000" class="py-1.5 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-xs">10,000</button>
+                        <button type="button" onclick="document.getElementById('newChTarget').value=15000" class="py-1.5 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-xs">15,000</button>
+                        <button type="button" onclick="document.getElementById('newChTarget').value=25000" class="py-1.5 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-xs">25,000</button>
+                        <button type="button" onclick="document.getElementById('newChTarget').value=50000" class="py-1.5 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-xs">50,000</button>
+                        <button type="button" onclick="document.getElementById('newChTarget').value=100000" class="py-1.5 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-xs">100,000</button>
+                    </div>
+                    <input type="number" id="newChTarget" value="10000" min="500" step="50" class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border border-current/15 font-extrabold tabular-nums focus:outline-none">
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between">
+                    <span class="text-xs font-bold opacity-85">فئات الإدخار المعتمدة:</span>
+                    <span class="text-xs font-black text-amber-400">50 • 100 • 200 ج.م</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold opacity-75 mb-1">نظام ترتيب الخانات</label>
+                    <select id="newChMode" class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border border-current/15 font-bold focus:outline-none">
+                        <option value="shuffled">فئات عشوائية متوازنة (50 / 100 / 200)</option>
+                        <option value="ascending">تصاعدي من الأصغر للأكبر (50 ثم 100 ثم 200)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="button" onclick="createNewChallenge()" class="mt-5 w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">
+                إنشاء وبدء التحدي 🚀
+            </button>
+        </div>
+    </div>
+
+    <div id="editNameModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[380px] rounded-3xl p-6 shadow-2xl border border-white/10" style="background: var(--bg-card-solid); color: var(--text-primary);">
+            <h3 class="text-base font-black mb-3">✏️ تعديل اسم صاحب الحصالة</h3>
+            <input type="text" id="quickOwnerInput" class="w-full px-4 py-3 rounded-2xl bg-black/15 border border-current/15 font-bold mb-4 focus:outline-none">
+            <div class="flex gap-2">
+                <button type="button" onclick="saveQuickOwnerName()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">حفظ</button>
+                <button type="button" onclick="closeModal('editNameModal')" class="px-4 py-2.5 rounded-xl bg-current/10 font-bold text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmDialogModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[380px] rounded-3xl p-6 shadow-2xl border border-white/10 text-center" style="background: var(--bg-card-solid); color: var(--text-primary);">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 id="confirmDialogTitle" class="text-base font-black mb-1">تأكيد الإجراء</h3>
+            <p id="confirmDialogMsg" class="text-xs opacity-75 mb-5">هل أنت متأكد؟</p>
+            <div class="flex gap-2">
+                <button type="button" id="confirmDialogYesBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-extrabold text-sm">نعم، متأكد</button>
+                <button type="button" onclick="closeModal('confirmDialogModal')" class="flex-1 py-2.5 rounded-xl bg-current/10 font-bold text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white border border-amber-500/30 shadow-2xl text-xs font-extrabold flex items-center gap-2 whitespace-nowrap">
+        <span id="toastIcon">✨</span>
+        <span id="toastText">تم بنجاح</span>
+    </div>
+
+    <script>
+        const DEFAULT_50_100_200_GRID = [
+            50, 100, 200, 50, 100, 200, 100, 50, 200, 100,
+            200, 50, 100, 200, 50, 100, 200, 50, 100, 200,
+            50, 100, 50, 200, 100, 50, 200, 100, 50, 200,
+            100, 50, 200, 100, 50, 200, 50, 100, 200, 50,
+            100, 200, 50, 100, 200, 50, 100, 50, 200, 100,
+            200, 50, 100, 200, 50, 100, 50, 200, 100, 200,
+            50, 100, 200, 50, 100, 50, 200, 100, 200, 50,
+            100, 50, 200, 100, 200, 50, 100, 50, 200, 50,
+            200, 50, 200, 50, 200
+        ];
+
+        const STORAGE_KEY = 'fintech_savings_app_v4_50_100_200';
+
+        let state = {
+            theme: 'midnight',
+            soundEnabled: true,
+            instantMode: false,
+            activeFilter: 'all',
+            activeChallengeId: 'default_10k_egp',
+            challenges: []
+        };
+
+        let pendingCellId = null;
+        let activeDetailCellId = null;
+        let toastTimer = null;
+
+        const AudioEngine = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+            },
+            playCoin() {
+                if (!state.soundEnabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(987.77, this.ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1318.51, this.ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.32);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.32);
+                } catch (e) {}
+            },
+            playUndo() {
+                if (!state.soundEnabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(420, this.ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(220, this.ctx.currentTime + 0.16);
+                    gain.gain.setValueAtTime(0.14, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.16);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.16);
+                } catch (e) {}
+            },
+            playFanfare() {
+                if (!state.soundEnabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        const start = this.ctx.currentTime + idx * 0.09;
+                        osc.frequency.setValueAtTime(freq, start);
+                        gain.gain.setValueAtTime(0.16, start);
+                        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(start);
+                        osc.stop(start + 0.35);
+                    });
+                } catch (e) {}
+            }
+        };
+
+        function triggerHaptic(pattern) {
+            try {
+                if (navigator.vibrate) navigator.vibrate(pattern);
+            } catch (e) {}
+        }
+
+        function generateStrictDenominationsGrid(targetAmount, mode = 'shuffled') {
+            const allowedDenominations = [50, 100, 200];
+            let remaining = Math.max(50, Math.round(targetAmount / 50) * 50);
+            const cells = [];
+
+            while (remaining > 0) {
+                const validChoices = allowedDenominations.filter(v => remaining >= v);
+                const chosen = validChoices[Math.floor(Math.random() * validChoices.length)];
+                cells.push(chosen);
+                remaining -= chosen;
+            }
+
+            if (mode === 'ascending') {
+                cells.sort((a, b) => a - b);
+            } else {
+                for (let i = cells.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [cells[i], cells[j]] = [cells[j], cells[i]];
+                }
+            }
+
+            return cells;
+        }
+
+        function createDefaultChallenge() {
+            return {
+                id: 'default_10k_egp',
+                title: 'تحدي الـ 10,000 ج.م (50 / 100 / 200)',
+                ownerName: 'لارين',
+                currency: 'ج.م',
+                targetAmount: 10000,
+                createdAt: new Date().toISOString(),
+                cells: DEFAULT_50_100_200_GRID.map((amt, i) => ({
+                    id: i,
+                    amount: amt,
+                    completed: false,
+                    date: null,
+                    note: ''
+                }))
+            };
+        }
+
+        function loadAppState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.challenges) && parsed.challenges.length > 0) {
+                        state = { ...state, ...parsed };
+                        return;
+                    }
+                } catch (e) {}
+            }
+            state.challenges = [createDefaultChallenge()];
+            state.activeChallengeId = 'default_10k_egp';
+            saveAppState();
+        }
+
+        function saveAppState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function getActiveChallenge() {
+            let ch = state.challenges.find(c => c.id === state.activeChallengeId);
+            if (!ch) {
+                ch = state.challenges[0];
+                state.activeChallengeId = ch.id;
+            }
+            return ch;
+        }
+
+        function applyThemeUI() {
+            document.body.setAttribute('data-theme', state.theme);
+            const iconEl = document.getElementById('themeIcon');
+            const nameEl = document.getElementById('themeNameShort');
+            const woodSlot = document.getElementById('woodCoinSlot');
+            const woodTitle = document.getElementById('woodHeaderTitle');
+
+            if (state.theme === 'midnight') {
+                iconEl.textContent = '🌙';
+                nameEl.textContent = 'ليلي';
+                woodSlot.classList.add('hidden');
+                woodTitle.classList.add('hidden');
+            } else if (state.theme === 'light') {
+                iconEl.textContent = '☀️';
+                nameEl.textContent = 'نهاري';
+                woodSlot.classList.add('hidden');
+                woodTitle.classList.add('hidden');
+            } else {
+                iconEl.textContent = '🪵';
+                nameEl.textContent = 'خشبي';
+                woodSlot.classList.remove('hidden');
+                woodTitle.classList.remove('hidden');
+            }
+        }
+
+        function cycleTheme() {
+            const order = ['midnight', 'light', 'wood'];
+            const labels = { midnight: 'المظهر الليلي الذهبي', light: 'المظهر النهاري العصري', wood: 'مظهر الحصالة الخشبية' };
+            const nextIdx = (order.indexOf(state.theme) + 1) % order.length;
+            state.theme = order[nextIdx];
+            applyThemeUI();
+            saveAppState();
+            showToast('🎨', labels[state.theme]);
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('soundToggleBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+            saveAppState();
+            showToast(state.soundEnabled ? '🔊' : '🔇', state.soundEnabled ? 'تم تفعيل المؤثرات الصوتية' : 'تم كتم الصوت');
+        }
+
+        function toggleInstantMode() {
+            state.instantMode = !state.instantMode;
+            updateInstantModeUI();
+            saveAppState();
+            showToast(
+                state.instantMode ? '⚡' : '📝',
+                state.instantMode ? 'وضع الإيداع السريع بضغطة واحدة (بتوقيت اللحظة)' : 'وضع التأكيد مع اختيار التاريخ والملاحظة'
+            );
+        }
+
+        function updateInstantModeUI() {
+            document.getElementById('instantModeIcon').textContent = state.instantMode ? '⚡' : '📝';
+            document.getElementById('instantModeLabel').textContent = state.instantMode ? 'إيداع فوري' : 'تأكيد ذكي';
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-amber-400', 'opacity-100');
+                btn.classList.add('opacity-60');
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-amber-400', 'opacity-100');
+                activeBtn.classList.remove('opacity-60');
+            }
+
+            if (tabName === 'analytics') renderAnalytics();
+            if (tabName === 'challenges') renderChallengesTab();
+            if (tabName === 'export') drawShareCard();
+        }
+
+        function calculateStreak(cells) {
+            const dates = cells
+                .filter(c => c.completed && c.date)
+                .map(c => new Date(c.date).toDateString());
+            const uniqueDays = [...new Set(dates)].map(d => new Date(d)).sort((a, b) => b - a);
+            if (uniqueDays.length === 0) return 0;
+
+            let streak = 1;
+            for (let i = 0; i < uniqueDays.length - 1; i++) {
+                const diffDays = Math.round((uniqueDays[i] - uniqueDays[i + 1]) / (1000 * 60 * 60 * 24));
+                if (diffDays === 1) {
+                    streak++;
+                } else if (diffDays > 1) {
+                    break;
+                }
+            }
+            return streak;
+        }
+
+        function getRankBadge(pct) {
+            if (pct >= 100) return '👑 بطل التوفير الأسطوري';
+            if (pct >= 75) return '💎 خبير مالي محترف';
+            if (pct >= 50) return '🔥 مدخر منضبط';
+            if (pct >= 20) return '🚀 منطلق بقوة';
+            return '🌱 مدخر مبتدئ';
+        }
+
+        function renderMainUI() {
+            const ch = getActiveChallenge();
+            const completedCells = ch.cells.filter(c => c.completed);
+            const savedSum = completedCells.reduce((sum, c) => sum + c.amount, 0);
+            const remainingSum = Math.max(0, ch.targetAmount - savedSum);
+            const pct = ch.targetAmount > 0 ? Math.min(100, Math.round((savedSum / ch.targetAmount) * 100)) : 0;
+
+            document.getElementById('headerOwnerName').textContent = `حصالة ${ch.ownerName}`;
+            document.getElementById('woodOwnerBanner').textContent = ch.ownerName;
+            document.getElementById('userRankBadge').textContent = getRankBadge(pct);
+            document.querySelectorAll('.currency-txt').forEach(el => el.textContent = ch.currency);
+
+            document.getElementById('heroPercentText').textContent = `${pct}%`;
+            document.getElementById('heroSavedAmount').textContent = savedSum.toLocaleString('en-US');
+            document.getElementById('heroRemainingAmount').textContent = remainingSum.toLocaleString('en-US');
+            document.getElementById('heroTargetAmount').textContent = ch.targetAmount.toLocaleString('en-US');
+
+            const circle = document.getElementById('progressRingCircle');
+            const circumference = 314.159;
+            const offset = circumference - (pct / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            document.getElementById('streakDaysText').textContent = calculateStreak(ch.cells);
+            document.getElementById('cellsProgressText').textContent = `${completedCells.length} / ${ch.cells.length}`;
+
+            renderCellsGrid();
+        }
+
+        function formatShortCellDate(isoStr) {
+            if (!isoStr) return '';
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '';
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${month}/${day}`;
+        }
+
+        function formatFullArabicDateTime(isoStr) {
+            if (!isoStr) return '';
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '';
+            const datePart = d.toLocaleDateString('ar-EG', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const timePart = d.toLocaleTimeString('ar-EG', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            return `${datePart} - ${timePart}`;
+        }
+
+        function toLocalDatetimeInputString(isoStr) {
+            const d = isoStr ? new Date(isoStr) : new Date();
+            const tzOffset = d.getTimezoneOffset() * 60000;
+            return new Date(d.getTime() - tzOffset).toISOString().slice(0, 16);
+        }
+
+        function setFilter(filterKey) {
+            state.activeFilter = filterKey;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filterKey) {
+                    btn.classList.add('active-filter-pill');
+                    btn.classList.remove('glass-card', 'opacity-80');
+                } else {
+                    btn.classList.remove('active-filter-pill');
+                    btn.classList.add('glass-card', 'opacity-80');
+                }
+            });
+            renderCellsGrid();
+        }
+
+        function renderCellsGrid() {
+            const ch = getActiveChallenge();
+            const grid = document.getElementById('savingsGrid');
+            const emptyState = document.getElementById('emptyFilterState');
+            grid.innerHTML = '';
+
+            const filtered = ch.cells.filter(cell => {
+                if (state.activeFilter === 'remaining') return !cell.completed;
+                if (state.activeFilter === 'completed') return cell.completed;
+                if (state.activeFilter === '50') return cell.amount === 50;
+                if (state.activeFilter === '100') return cell.amount === 100;
+                if (state.activeFilter === '200') return cell.amount === 200;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(cell => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `cell-box-${cell.id}`;
+                btn.className = `saving-cell ${cell.completed ? 'completed' : ''} rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center shadow-sm cursor-pointer min-h-[62px]`;
+
+                const shortDate = cell.completed ? formatShortCellDate(cell.date) : '';
+
+                btn.innerHTML = `
+                    <span class="font-extrabold text-sm sm:text-base tabular-nums leading-none">${cell.amount}</span>
+                    ${cell.completed
+                        ? `<span class="text-[9px] font-extrabold mt-1 px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 tabular-nums leading-none">✓ ${shortDate}</span>`
+                        : `<span class="text-[9px] opacity-45 mt-1 font-semibold">${ch.currency}</span>`
+                    }
+                `;
+                btn.onclick = () => handleCellClick(cell.id);
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleCellClick(cellId) {
+            const ch = getActiveChallenge();
+            const cell = ch.cells.find(c => c.id === cellId);
+            if (!cell) return;
+
+            if (cell.completed) {
+                activeDetailCellId = cell.id;
+                document.getElementById('detailCellIndex').textContent = cell.id + 1;
+                document.getElementById('detailCellAmount').textContent = cell.amount;
+                document.getElementById('detailFullArabicDate').textContent = formatFullArabicDateTime(cell.date);
+                document.getElementById('detailEditDateTime').value = toLocalDatetimeInputString(cell.date);
+
+                const noteEl = document.getElementById('detailCellNote');
+                if (cell.note) {
+                    noteEl.textContent = `📝 ملاحظة: ${cell.note}`;
+                    noteEl.classList.remove('hidden');
+                } else {
+                    noteEl.classList.add('hidden');
+                }
+
+                document.getElementById('cellDetailsModal').classList.remove('hidden');
+                return;
+            }
+
+            if (state.instantMode) {
+                completeCellDeposit(cell.id, '', new Date().toISOString());
+            } else {
+                pendingCellId = cell.id;
+                document.getElementById('modalCellIndexDisplay').textContent = cell.id + 1;
+                document.getElementById('modalCellAmount').textContent = cell.amount;
+                document.getElementById('modalDepositDateTime').value = toLocalDatetimeInputString(new Date().toISOString());
+                document.getElementById('modalDepositNote').value = '';
+                document.getElementById('depositModal').classList.remove('hidden');
+            }
+        }
+
+        function confirmCellDeposit() {
+            if (pendingCellId === null) return;
+            const note = document.getElementById('modalDepositNote').value.trim();
+            const dtVal = document.getElementById('modalDepositDateTime').value;
+            const isoDate = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+
+            closeModal('depositModal');
+            completeCellDeposit(pendingCellId, note, isoDate);
+            pendingCellId = null;
+        }
+
+        function saveUpdatedCellDate() {
+            if (activeDetailCellId === null) return;
+            const ch = getActiveChallenge();
+            const cell = ch.cells.find(c => c.id === activeDetailCellId);
+            if (!cell) return;
+
+            const newDtVal = document.getElementById('detailEditDateTime').value;
+            if (newDtVal) {
+                cell.date = new Date(newDtVal).toISOString();
+                document.getElementById('detailFullArabicDate').textContent = formatFullArabicDateTime(cell.date);
+                saveAppState();
+                renderMainUI();
+                if (document.getElementById('tab-analytics').classList.contains('active')) {
+                    renderAnalytics();
+                }
+                showToast('📅', 'تم تحديث تاريخ الإدخار بنجاح');
+            }
+        }
+
+        function uncheckActiveDetailCell() {
+            if (activeDetailCellId === null) return;
+            const ch = getActiveChallenge();
+            const cell = ch.cells.find(c => c.id === activeDetailCellId);
+            if (!cell) return;
+
+            cell.completed = false;
+            cell.date = null;
+            cell.note = '';
+            activeDetailCellId = null;
+
+            closeModal('cellDetailsModal');
+            AudioEngine.playUndo();
+            triggerHaptic([15]);
+            saveAppState();
+            renderMainUI();
+            if (document.getElementById('tab-analytics').classList.contains('active')) {
+                renderAnalytics();
+            }
+            showToast('↩️', `تم استرجاع خانة ${cell.amount} ${ch.currency}`);
+        }
+
+        function completeCellDeposit(cellId, note, customIsoDate) {
+            const ch = getActiveChallenge();
+            const cell = ch.cells.find(c => c.id === cellId);
+            if (!cell || cell.completed) return;
+
+            const prevSaved = ch.cells.filter(c => c.completed).reduce((s, c) => s + c.amount, 0);
+            const prevPct = Math.floor((prevSaved / ch.targetAmount) * 100);
+
+            cell.completed = true;
+            cell.date = customIsoDate || new Date().toISOString();
+            cell.note = note;
+
+            const newSaved = prevSaved + cell.amount;
+            const newPct = Math.floor((newSaved / ch.targetAmount) * 100);
+
+            saveAppState();
+            renderMainUI();
+
+            const milestones = [25, 50, 75, 100];
+            const hitMilestone = milestones.find(m => prevPct < m && newPct >= m);
+
+            if (hitMilestone) {
+                AudioEngine.playFanfare();
+                triggerHaptic([40, 60, 80]);
+                launchConfetti();
+                if (hitMilestone === 100) {
+                    showToast('🏆', `مبروك يا ${ch.ownerName}! أتممت الهدف 100% بالكامل!`);
+                } else {
+                    showToast('🎉', `إنجاز رائع! وصلت إلى ${hitMilestone}% من هدفك!`);
+                }
+            } else {
+                AudioEngine.playCoin();
+                triggerHaptic([25]);
+                showToast('🪙', `تم إدخار ${cell.amount} ${ch.currency} بتاريخ ${formatShortCellDate(cell.date)}`);
+            }
+        }
+
+        function suggestSmartCell() {
+            if (state.activeFilter !== 'all' && state.activeFilter !== 'remaining') {
+                setFilter('all');
+            }
+            const ch = getActiveChallenge();
+            const remaining = ch.cells.filter(c => !c.completed);
+            if (remaining.length === 0) {
+                showToast('🏆', 'تهانينا! لقد أتممت جميع خانات الحصالة!');
+                return;
+            }
+
+            const chosen = remaining[Math.floor(Math.random() * remaining.length)];
+            const el = document.getElementById(`cell-box-${chosen.id}`);
+            if (el) {
+                document.querySelectorAll('.cell-highlighted').forEach(x => x.classList.remove('cell-highlighted'));
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('cell-highlighted');
+                AudioEngine.playCoin();
+                triggerHaptic([20, 40]);
+                showToast('🎲', `اقتراح اليوم: خانة #${chosen.id + 1} بمبلغ ${chosen.amount} ${ch.currency}`);
+                setTimeout(() => el.classList.remove('cell-highlighted'), 4500);
+            }
+        }
+
+        function renderAnalytics() {
+            const ch = getActiveChallenge();
+            const completed = ch.cells.filter(c => c.completed);
+            const savedSum = completed.reduce((s, c) => s + c.amount, 0);
+            const avg = completed.length > 0 ? Math.round(savedSum / completed.length) : 0;
+            const max = completed.length > 0 ? Math.max(...completed.map(c => c.amount)) : 0;
+
+            document.getElementById('statAvgDeposit').textContent = avg.toLocaleString('en-US');
+            document.getElementById('statMaxDeposit').textContent = max.toLocaleString('en-US');
+
+            const estEl = document.getElementById('statEstimatedDate');
+            if (completed.length === 0) {
+                estEl.textContent = 'ابدأ أول إيداع لحساب التوقع';
+            } else if (savedSum >= ch.targetAmount) {
+                estEl.textContent = 'تم إنجاز الهدف بالكامل! 🎉';
+            } else {
+                const dates = completed.map(c => new Date(c.date).getTime()).sort((a, b) => a - b);
+                const daysElapsed = Math.max(1, Math.ceil((Date.now() - dates[0]) / (1000 * 60 * 60 * 24)));
+                const dailyRate = savedSum / daysElapsed;
+                const remainingMoney = ch.targetAmount - savedSum;
+                const daysNeeded = Math.ceil(remainingMoney / Math.max(1, dailyRate));
+                const targetDate = new Date(Date.now() + daysNeeded * 24 * 60 * 60 * 1000);
+                estEl.textContent = targetDate.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            }
+
+            const groups = [
+                { label: `فئة 50 ${ch.currency}`, filter: c => c.amount === 50, color: 'bg-sky-400' },
+                { label: `فئة 100 ${ch.currency}`, filter: c => c.amount === 100, color: 'bg-amber-400' },
+                { label: `فئة 200 ${ch.currency}`, filter: c => c.amount === 200, color: 'bg-emerald-400' }
+            ];
+
+            const chartContainer = document.getElementById('categoryChartContainer');
+            chartContainer.innerHTML = '';
+
+            groups.forEach(g => {
+                const totalInGroup = ch.cells.filter(g.filter).length;
+                const doneInGroup = completed.filter(g.filter).length;
+                const pct = totalInGroup > 0 ? Math.round((doneInGroup / totalInGroup) * 100) : 0;
+
+                chartContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>${g.label}</span>
+                            <span class="tabular-nums opacity-80">${doneInGroup} / ${totalInGroup} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-current/10 rounded-full overflow-hidden">
+                            <div class="h-full ${g.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const listEl = document.getElementById('transactionsList');
+            document.getElementById('txCountBadge').textContent = `${completed.length} عملية`;
+
+            if (completed.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-xs opacity-60 py-6">لا توجد عمليات إيداع مسجلة بعد</p>`;
+                return;
+            }
+
+            const sortedTx = [...completed].sort((a, b) => new Date(b.date) - new Date(a.date));
+            listEl.innerHTML = sortedTx.map(tx => {
+                const fullArDate = formatFullArabicDateTime(tx.date);
+                return `
+                    <div onclick="handleCellClick(${tx.id})" class="flex items-center justify-between p-3 rounded-2xl bg-current/5 hover:bg-current/10 border border-current/10 cursor-pointer transition">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex flex-col items-center justify-center font-black text-xs border border-emerald-500/20">
+                                <span>#${tx.id + 1}</span>
+                            </div>
+                            <div>
+                                <div class="font-extrabold text-sm text-emerald-400 tabular-nums">
+                                    +${tx.amount} ${ch.currency}
+                                </div>
+                                <div class="text-[11px] opacity-80 font-semibold mt-0.5">
+                                    📅 ${fullArDate}
+                                </div>
+                                ${tx.note ? `<div class="text-[10px] text-amber-400 font-bold mt-0.5">📝 ${tx.note}</div>` : ''}
+                            </div>
+                        </div>
+                        <span class="text-xs opacity-50">✏️</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportHistoryCSV() {
+            const ch = getActiveChallenge();
+            const completed = ch.cells.filter(c => c.completed).sort((a, b) => new Date(b.date) - new Date(a.date));
+            if (completed.length === 0) {
+                showToast('⚠️', 'لا توجد عمليات إدخار مسجلة للتصدير');
+                return;
+            }
+
+            let csv = '\uFEFFرقم الخانة,المبلغ,العملة,التاريخ والوقت,ملاحظة\n';
+            completed.forEach(c => {
+                const dt = formatFullArabicDateTime(c.date).replace(/,/g, ' -');
+                const note = (c.note || '').replace(/,/g, ' ');
+                csv += `${c.id + 1},${c.amount},${ch.currency},"${dt}","${note}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `سجل_تحدي_التوفير_${ch.ownerName}.csv`;
+            link.click();
+            showToast('📥', 'تم تصدير سجل الإيداعات بالتاريخ (Excel/CSV)');
+        }
+
+        function renderChallengesTab() {
+            const listEl = document.getElementById('challengesListContainer');
+            listEl.innerHTML = '';
+
+            state.challenges.forEach(ch => {
+                const isCurrent = ch.id === state.activeChallengeId;
+                const saved = ch.cells.filter(c => c.completed).reduce((s, c) => s + c.amount, 0);
+                const pct = Math.min(100, Math.round((saved / ch.targetAmount) * 100));
+
+                const card = document.createElement('div');
+                card.className = `glass-card rounded-2xl p-3.5 border ${isCurrent ? 'border-amber-500 ring-1 ring-amber-500/40' : 'border-current/10'} transition`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h4 class="font-extrabold text-sm">${ch.title}</h4>
+                                ${isCurrent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black">نشط</span>' : ''}
+                            </div>
+                            <p class="text-[11px] opacity-70 mt-0.5">باسم: ${ch.ownerName} • الهدف: ${ch.targetAmount.toLocaleString('en-US')} ${ch.currency}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            ${!isCurrent ? `<button type="button" onclick="activateChallenge('${ch.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">فتح</button>` : ''}
+                            ${state.challenges.length > 1 ? `<button type="button" onclick="deleteChallenge('${ch.id}')" class="p-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs">🗑️</button>` : ''}
+                        </div>
+                    </div>
+                    <div class="w-full h-2 bg-current/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] font-bold mt-1.5 opacity-80 tabular-nums">
+                        <span>المدخر: ${saved.toLocaleString('en-US')} ${ch.currency}</span>
+                        <span>${pct}%</span>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            const activeCh = getActiveChallenge();
+            const doneCount = activeCh.cells.filter(c => c.completed).length;
+            const savedNow = activeCh.cells.filter(c => c.completed).reduce((s, c) => s + c.amount, 0);
+            const pctNow = Math.round((savedNow / activeCh.targetAmount) * 100);
+
+            const badges = [
+                { icon: '🌱', title: 'أول خطوة', unlocked: doneCount >= 1 },
+                { icon: '🔥', title: '10 خانات', unlocked: doneCount >= 10 },
+                { icon: '⚡', title: 'نصف الطريق', unlocked: pctNow >= 50 },
+                { icon: '👑', title: 'إتمام 100%', unlocked: pctNow >= 100 }
+            ];
+
+            document.getElementById('badgesGrid').innerHTML = badges.map(b => `
+                <div class="p-2.5 rounded-2xl border ${b.unlocked ? 'bg-amber-500/15 border-amber-500/40 opacity-100' : 'bg-current/5 border-current/5 opacity-35 grayscale'} flex flex-col items-center">
+                    <span class="text-2xl mb-1">${b.icon}</span>
+                    <span class="text-[10px] font-extrabold">${b.title}</span>
+                </div>
+            `).join('');
+        }
+
+        function activateChallenge(id) {
+            state.activeChallengeId = id;
+            saveAppState();
+            renderMainUI();
+            switchTab('home');
+            showToast('🎯', 'تم التبديل إلى الحصالة المختارة');
+        }
+
+        function deleteChallenge(id) {
+            showConfirmDialog('حذف التحدي', 'هل أنت متأكد من حذف هذا التحدي نهائياً؟', () => {
+                state.challenges = state.challenges.filter(c => c.id !== id);
+                if (state.activeChallengeId === id) {
+                    state.activeChallengeId = state.challenges[0].id;
+                }
+                saveAppState();
+                renderChallengesTab();
+                renderMainUI();
+                showToast('🗑️', 'تم حذف التحدي');
+            });
+        }
+
+        function openNewChallengeModal() {
+            const ch = getActiveChallenge();
+            document.getElementById('newChOwner').value = ch.ownerName;
+            document.getElementById('newChCurrency').value = 'ج.م';
+            document.getElementById('newChallengeModal').classList.remove('hidden');
+        }
+
+        function createNewChallenge() {
+            const title = document.getElementById('newChTitle').value.trim() || 'تحدي توفير جديد';
+            const owner = document.getElementById('newChOwner').value.trim() || 'لارين';
+            const currency = document.getElementById('newChCurrency').value;
+            const rawTarget = Math.max(500, parseInt(document.getElementById('newChTarget').value) || 10000);
+            const target = Math.round(rawTarget / 50) * 50;
+            const mode = document.getElementById('newChMode').value;
+
+            const amounts = generateStrictDenominationsGrid(target, mode);
+            const newId = 'ch_' + Date.now();
+
+            state.challenges.push({
+                id: newId,
+                title,
+                ownerName: owner,
+                currency,
+                targetAmount: target,
+                createdAt: new Date().toISOString(),
+                cells: amounts.map((amt, i) => ({
+                    id: i,
+                    amount: amt,
+                    completed: false,
+                    date: null,
+                    note: ''
+                }))
+            });
+
+            state.activeChallengeId = newId;
+            saveAppState();
+            closeModal('newChallengeModal');
+            renderMainUI();
+            switchTab('home');
+            showToast('🚀', `تم إنشاء "${title}" بفئات 50 و 100 و 200 ${currency}`);
+        }
+
+        function drawShareCard() {
+            const canvas = document.getElementById('shareCardCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const ch = getActiveChallenge();
+            const saved = ch.cells.filter(c => c.completed).reduce((s, c) => s + c.amount, 0);
+            const pct = Math.min(100, Math.round((saved / ch.targetAmount) * 100));
+
+            const grad = ctx.createLinearGradient(0, 0, 600, 340);
+            grad.addColorStop(0, '#0F172A');
+            grad.addColorStop(1, '#1E293B');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 600, 340);
+
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(16, 16, 568, 308);
+
+            ctx.fillStyle = '#F59E0B';
+            ctx.font = 'bold 26px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`🪙 تحدي التوفير • حصالة ${ch.ownerName}`, 300, 68);
+
+            ctx.fillStyle = '#10B981';
+            ctx.font = '900 54px Cairo, sans-serif';
+            ctx.fillText(`${saved.toLocaleString('en-US')} ${ch.currency}`, 300, 145);
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = 'bold 20px Cairo, sans-serif';
+            ctx.fillText(`من أصل الهدف: ${ch.targetAmount.toLocaleString('en-US')} ${ch.currency} (${pct}%)`, 300, 190);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.fillRect(70, 225, 460, 22);
+            ctx.fillStyle = '#10B981';
+            ctx.fillRect(70, 225, (460 * pct) / 100, 22);
+
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = 'bold 16px Cairo, sans-serif';
+            ctx.fillText(`${getRankBadge(pct)} • تطبيق الحصالة الذكية`, 300, 290);
+        }
+
+        function generateAndDownloadShareCard() {
+            drawShareCard();
+            const canvas = document.getElementById('shareCardCanvas');
+            const ch = getActiveChallenge();
+            const link = document.createElement('a');
+            link.download = `انجاز_توفير_${ch.ownerName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('🖼️', 'تم حفظ صورة الإنجاز في جهازك!');
+        }
+
+        function downloadStandaloneHTML() {
+            const clone = document.documentElement.cloneNode(true);
+            clone.querySelectorAll('[id$="Modal"], #toast').forEach(el => el.classList.add('hidden'));
+            const grid = clone.querySelector('#savingsGrid');
+            if (grid) grid.innerHTML = '';
+            const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'index.html';
+            link.click();
+            showToast('📦', 'تم تحميل ملف index.html الجاهز لمجلد assets');
+        }
+
+        function exportBackupJSON() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `نسخة_احتياطية_تحدي_التوفير.json`;
+            link.click();
+            showToast('🛡️', 'تم تصدير النسخة الاحتياطية بنجاح');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.challenges) && parsed.challenges.length > 0) {
+                        state = { ...state, ...parsed };
+                        saveAppState();
+                        applyThemeUI();
+                        updateInstantModeUI();
+                        renderMainUI();
+                        showToast('✅', 'تمت استعادة البيانات بنجاح!');
+                    } else {
+                        showToast('⚠️', 'ملف النسخة الاحتياطية غير صالح');
+                    }
+                } catch (err) {
+                    showToast('⚠️', 'حدث خطأ أثناء قراءة الملف');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function confirmResetActiveChallenge() {
+            const ch = getActiveChallenge();
+            showConfirmDialog('تصفير الحصالة', `هل تريد مسح جميع علامات الشطب في "${ch.title}" والبدء من الصفر؟`, () => {
+                ch.cells.forEach(c => {
+                    c.completed = false;
+                    c.date = null;
+                    c.note = '';
+                });
+                saveAppState();
+                renderMainUI();
+                switchTab('home');
+                showToast('🔄', 'تم تصفير الحصالة والبدء من جديد');
+            });
+        }
+
+        function openQuickEditName() {
+            const ch = getActiveChallenge();
+            document.getElementById('quickOwnerInput').value = ch.ownerName;
+            document.getElementById('editNameModal').classList.remove('hidden');
+        }
+
+        function saveQuickOwnerName() {
+            const val = document.getElementById('quickOwnerInput').value.trim();
+            if (val) {
+                const ch = getActiveChallenge();
+                ch.ownerName = val;
+                saveAppState();
+                renderMainUI();
+                showToast('✏️', `تم تحديث الاسم إلى "${val}"`);
+            }
+            closeModal('editNameModal');
+        }
+
+        function showConfirmDialog(title, msg, onConfirm) {
+            document.getElementById('confirmDialogTitle').textContent = title;
+            document.getElementById('confirmDialogMsg').textContent = msg;
+            const yesBtn = document.getElementById('confirmDialogYesBtn');
+            yesBtn.onclick = () => {
+                closeModal('confirmDialogModal');
+                onConfirm();
+            };
+            document.getElementById('confirmDialogModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showToast(icon, text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastText').textContent = text;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#F59E0B', '#10B981', '#38BDF8', '#F43F5E', '#A855F7'];
+            const pieces = Array.from({ length: 85 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 100,
+                r: 5 + Math.random() * 6,
+                dx: (Math.random() - 0.5) * 4,
+                dy: 3 + Math.random() * 4,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                frame++;
+                if (frame < 120) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        function setupDynamicManifest() {
+            try {
+                const manifest = {
+                    name: 'تحدي التوفير | الحصالة الذكية',
+                    short_name: 'تحدي التوفير',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0B1120',
+                    theme_color: '#0B1120',
+                    icons: [
+                        {
+                            src: 'https://placehold.co/192x192/F59E0B/0B1120?text=Save',
+                            sizes: '192x192',
+                            type: 'image/png'
+                        }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+                document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+            } catch (e) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAppState();
+            applyThemeUI();
+            updateInstantModeUI();
+            document.getElementById('soundToggleBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+            renderMainUI();
+        });
+    </script>
+</body>
+</html>
